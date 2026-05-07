@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnviroManage - Analytics & Reports</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@1.1.0/dist/chartjs-chart-matrix.min.js"></script>
+  <link rel="stylesheet" href="reports.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"> />
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="height:70px;">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="logo.png" alt="BasuraTrack Logo" style="height:40px; width:auto;">
+      </a>
+
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item me-3">
+          <a class="nav-link" href="notification.html"><i class="bi bi-bell-fill"></i></a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle"></i> Admin
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item text-center" href="#" id="logoutBtn">
+                Logout <i class="bi bi-box-arrow-right me-1"></i>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <nav class="nav flex-column">
+    <a class="nav-link" href="dashboard.html"><i class="bi bi-house-door-fill me-2"></i> Dashboard</a>
+    <a class="nav-link" href="collection.html"><i class="bi bi-map-fill me-2"></i> Collection Schedules</a>
+    <a class="nav-link" href="trucks.html"><i class="bi bi-truck-front-fill me-2"></i> Trucks & Collectors</a>
+    <a class="nav-link" href="records.html"><i class="bi bi-trash-fill me-2"></i> Collection Records</a>
+    <a class="nav-link" href="pickup.html"><i class="bi bi-exclamation-circle-fill me-2"></i> Pickup Requests</a>
+    <a class="nav-link" href="resident.html"><i class="bi bi-file-earmark-text-fill me-2"></i> Resident Reports</a>
+    <a class="nav-link active" href="reports.html"><i class="bi bi-bar-chart-fill me-2"></i>Visual Analytics & Reports</a>
+    <a class="nav-link" href="announcements.html"><i class="bi bi-megaphone-fill me-2"></i> Announcements</a>
+    <a class="nav-link" href="news.html"><i class="bi bi-newspaper me-2"></i> News & Articles</a>
+    <a class="nav-link" href="user.html"><i class="bi bi-people-fill me-2"></i> User Management</a>
+    <a class="nav-link" href="settings.html"><i class="bi bi-gear-fill me-2"></i> Settings</a>
+  </nav>
+</div>
+
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="container-fluid">
+
+      <div class="card p-4 mb-4">
+        <h4 class="fw-semibold text-dark mb-3"><i class="bi bi-bar-chart-fill me-2 text-success"></i>Visual Analytics & Reports</h4>
+
+     <div class="row g-4">
+
+<!-- =========================================================
+  1. COLLECTION COMPLETION BY BARANGAY
+========================================================= -->
+<div class="col-lg-6">
+<div class="chart-card position-relative p-3">
+
+<h6>
+Collection Completion by Barangay
+<i class="bi bi-info-circle text-secondary ms-1"
+data-bs-toggle="tooltip"
+title="Shows detailed completion per barangay based on KPI from dashboard"></i>
+</h6>
+
+<div class="position-absolute top-0 end-0 m-2">
+  <input type="date" id="barDate" class="form-control form-control-sm">
+</div>
+
+<canvas id="barChart"></canvas>
+
+<div class="position-absolute bottom-0 start-0 m-2">
+<button class="btn btn-sm btn-outline-primary" id="viewAllBtn">
+View All 43 Barangays
+</button>
+</div>
+
+<div class="position-absolute bottom-0 end-0 m-2">
+<button class="btn btn-sm btn-success" onclick="showAnalysis('bar')">
+Analysis
+</button>
+</div>
+
+</div>
+</div>
+
+
+<!-- =========================================================
+  2. WEEKLY COLLECTION TRENDS (TOGGLE BIO/NON BIO)
+========================================================= -->
+<div class="col-lg-6">
+<div class="chart-card position-relative p-3">
+<div class="position-absolute top-0 end-0 m-2">
+  <div class="input-group input-group-sm" style="width:200px;">
+    <button class="btn btn-outline-secondary" id="prevWeek">&lt;</button>
+    <input type="text" id="weekRange" class="form-control text-center" readonly>
+    <button class="btn btn-outline-secondary" id="nextWeek">&gt;</button>
+  </div>
+</div>
+<h6>
+Weekly Collection Trends
+<i class="bi bi-info-circle text-secondary ms-1"
+data-bs-toggle="tooltip"
+title="Shows weekly comparison of biodegradable and non-biodegradable waste trends"></i>
+</h6>
+
+<!-- FIXED: bottom-left toggle -->
+<div class="position-absolute bottom-0 start-0 m-2">
+<button id="toggleWaste" class="btn btn-sm btn-success">
+Biodegradable & Non-Biodegradable
+</button>
+</div>
+
+<canvas id="lineChart"></canvas>
+
+<!-- ANALYSIS -->
+<div class="position-absolute bottom-0 end-0 m-2">
+<button class="btn btn-sm btn-success" onclick="showAnalysis('line')">
+Analysis
+</button>
+</div>
+
+</div>
+</div>
+<!-- =========================================================
+  3. COLLECTOR PERFORMANCE (SAME SIZE AS PIE)
+========================================================= -->
+<div class="col-lg-6">
+<div class="chart-card position-relative p-3" style="min-height:380px;">
+
+<h6>
+Collector Performance 
+<i class="bi bi-info-circle text-secondary ms-1"
+data-bs-toggle="tooltip"
+title="Shows collector performance based on completion percentage per assigned barangay"></i>
+</h6>
+
+<div class="position-absolute top-0 end-0 m-2">
+<input type="date" id="driverDate" class="form-control form-control-sm">
+</div>
+
+<canvas id="driverChart"></canvas>
+
+<div class="position-absolute bottom-0 end-0 m-2">
+<button class="btn btn-sm btn-success" onclick="showAnalysis('driver')">
+Analysis
+</button>
+</div>
+
+</div>
+</div>
+
+
+<!-- =========================================================
+  4. AVERAGE COLLECTION TIME PER BARANGAY (PIE FIXED CENTER)
+========================================================= -->
+<div class="col-lg-6">
+<div class="chart-card position-relative p-3" style="min-height:380px;">
+
+<h6>
+Average Collection Time Per Barangay
+<i class="bi bi-info-circle text-secondary ms-1"
+data-bs-toggle="tooltip"
+title="Shows truck performance distribution: completed, pending, delayed tasks"></i>
+</h6>
+
+<div class="position-absolute top-0 end-0 m-2">
+<select id="truckSelect" class="form-select form-select-sm">
+  <option>Truck 1</option>
+  <option>Truck 2</option>
+  <option>Truck 3</option>
+  <option>Truck 4</option>
+  <option>Truck 5</option>
+  <option>Truck 6</option>
+  <option>Truck 7</option>
+</select>
+</div>
+
+<!-- FIXED CENTER ALIGNMENT -->
+<div class="d-flex justify-content-center align-items-center" style="height:300px;">
+ <canvas id="avgCollectionChart"></canvas>
+</div>
+
+<div class="position-absolute bottom-0 end-0 m-2">
+<button class="btn btn-sm btn-success" onclick="showAnalysis('bar')">
+Analysis
+</button>
+</div>
+
+</div>
+</div>
+     </div>
+<!-- Centered Pie Chart Card -->
+<div class="row justify-content-center mt-5">
+  <div class="col-lg-6 col-md-8 col-sm-10">
+    <div class="chart-card d-flex flex-column justify-content-between p-3 shadow-sm rounded" style="min-height:380px;">
+  
+      <div>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="fw-semibold mb-2 text-secondary">
+            Report Resolution Rate (%)
+            <i class="bi bi-info-circle text-secondary ms-2" 
+               data-bs-toggle="tooltip" 
+               title="Shows the monthly percentage of resident complaints addressed by MENRO."></i>
+          </h6>
+          <select id="resolutionMonth" class="form-select form-select-sm" style="width:120px;">
+          <option value="January">January</option>
+  <option value="February">February</option>
+  <option value="March">March</option>
+  <option value="April">April</option>
+  <option value="May">May</option>
+  <option value="June">June</option>
+  <option value="July">July</option>
+  <option value="August">August</option>
+  <option value="September">September</option>
+  <option value="October">October</option>
+  <option value="November">November</option>
+  <option value="December">December</option>
+          </select>
+        </div>
+        <div class="d-flex justify-content-center align-items-center" style="height:320px;">
+  <canvas id="pieChart"></canvas>
+</div>
+
+<div class="position-absolute bottom-0 end-0 m-2">
+<button class="btn btn-sm btn-success" onclick="showAnalysis('pie')">
+        Analysis
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="analysisModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 id="analysisTitle"></h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body" id="analysisBody"></div>
+
+    </div>
+  </div>
+</div>
+<!-- =========================================================
+  MODAL (VIEW ALL BARANGAYS)
+========================================================= -->
+<div class="modal fade" id="viewAllModal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      
+      <div class="modal-header">
+        <h5 class="modal-title">All 43 Barangays</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <canvas id="barChartModal"></canvas>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <!-- Download Section -->
+<div class="card p-4 download-section text-center mt-4">
+  <h5 class="fw-semibold mb-3">
+    <i class="bi bi-download me-2"></i>Download Reports
+  </h5>
+
+  <div class="d-flex justify-content-center gap-2 flex-wrap">
+    
+    <button class="btn btn-success" id="downloadPDF">
+      <i class="bi bi-file-earmark-pdf"></i> PDF
+    </button>
+
+    <button class="btn btn-primary" id="downloadCSV">
+      <i class="bi bi-filetype-csv"></i> CSV
+    </button>
+
+  </div>
+</div>
+
+    <!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+<script src="reports.js"></script>
+<!-- html2canvas + jsPDF -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>

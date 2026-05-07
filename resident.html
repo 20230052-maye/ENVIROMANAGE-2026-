@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BasuraTrack Sariaya - Resident Reports</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="resident.css">
+</head>
+<body>
+<!-- Top Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="height:70px;">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="logo.png" alt="BasuraTrack Logo" style="height:40px; width:auto;">
+    </a>
+
+
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item me-3">
+          <a class="nav-link" href="notification.html"><i class="bi bi-bell-fill"></i></a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle"></i> Admin
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item text-center" href="#" id="logoutBtn">
+                Logout <i class="bi bi-box-arrow-right me-1"></i>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <nav class="nav flex-column">
+    <a class="nav-link" href="dashboard.html"><i class="bi bi-house-door-fill me-2"></i> Dashboard</a>
+    <a class="nav-link" href="collection.html"><i class="bi bi-map-fill me-2"></i> Collection Schedules</a>
+    <a class="nav-link" href="trucks.html"><i class="bi bi-truck-front-fill me-2"></i> Trucks & Collectors</a>
+    <a class="nav-link" href="records.html"><i class="bi bi-trash-fill me-2"></i> Collection Records</a>
+    <a class="nav-link" href="pickup.html"><i class="bi bi-exclamation-circle-fill me-2"></i> Pickup Requests</a>
+    <a class="nav-link active" href="resident.html"><i class="bi bi-file-earmark-text-fill me-2"></i> Resident Complaints</a>
+    <a class="nav-link" href="reports.html"><i class="bi bi-bar-chart-fill me-2"></i>Visual Analytics & Reports</a>
+    <a class="nav-link" href="announcements.html"><i class="bi bi-megaphone-fill me-2"></i> Announcements</a>
+    <a class="nav-link" href="news.html"><i class="bi bi-newspaper me-2"></i> News & Articles</a>
+    <a class="nav-link" href="user.html"><i class="bi bi-people-fill me-2"></i> User Management</a>
+    <a class="nav-link" href="settings.html"><i class="bi bi-gear-fill me-2"></i> Settings</a>
+  </nav>
+</div>
+
+
+<!-- Main Content -->
+<div class="main-content p-2.1">
+  <div class="card p-4 shadow-sm ">
+    <h4 class="fw-semibold text-dark mb-3">
+      <i class="bi bi-person-lines-fill me-2 text-success"></i>Resident Complaints
+    </h4>
+
+    <!-- Filter Dropdown -->
+    <div class="d-flex justify-content-end mb-3">
+      <div class="dropdown">
+        <button class="btn btn-outline-success dropdown-toggle" type="button" data-bs-toggle="dropdown">
+          <i class="bi bi-funnel-fill me-2"></i>Filter Complaints
+        </button>
+
+        <div class="dropdown-menu dropdown-menu-end p-3 shadow" style="min-width: 250px;">
+          <div class="mb-2">
+            <label class="form-label fw-semibold">Barangay</label>
+            <select id="filterBarangay" class="form-select">
+              <option value="">All Barangays</option>
+              <option value="Sampaloc">Sampaloc</option>
+              <option value="Guisguis">Guisguis</option>
+              <option value="Poblacion">Poblacion</option>
+            </select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label fw-semibold">Date</label>
+            <input type="date" id="filterDate" class="form-control">
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label fw-semibold">Status</label>
+            <select id="filterStatus" class="form-select">
+              <option value="">All Status</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+
+          <button class="btn btn-success btn-sm w-100" id="filterBtn">
+            Apply
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped text-center">
+        <thead class="table-success">
+          <tr>
+            <th>#</th>
+            <th>Resident</th>
+            <th>Barangay</th>
+            <th>Issue</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="reportBody">
+          <tr>
+            <td>1</td>
+            <td>Maria R.</td>
+            <td>Sampaloc</td>
+            <td>Missed Pickup</td>
+            <td>2025-10-15</td>
+            <td>
+              <span class="badge bg-danger">Open</span>
+              <button class="btn btn-sm btn-outline-success ms-2 edit-status-btn"
+                data-bs-toggle="modal" data-bs-target="#editStatusModal">
+                Edit
+              </button>
+            </td>
+          </tr>
+
+          <tr>
+            <td>2</td>
+            <td>Jose P.</td>
+            <td>Guisguis</td>
+            <td>Overflow Bin</td>
+            <td>2025-10-16</td>
+            <td>
+              <span class="badge bg-warning text-dark">In Progress</span>
+              <button class="btn btn-sm btn-outline-success ms-2 edit-status-btn"
+                data-bs-toggle="modal" data-bs-target="#editStatusModal">
+                Edit
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- EDIT MODAL -->
+    <div class="modal fade" id="editStatusModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+          <div class="modal-header bg-success text-white">
+            <h5 class="modal-title">Edit Complaint Status</h5>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <form id="editStatusForm">
+
+              <div class="mb-3">
+                <label class="form-label">Status</label>
+                <select id="statusSelect" class="form-select">
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+
+              <!-- PROOF UPLOAD -->
+              <div class="mb-3" id="proofUploadContainer" style="display:none;">
+                <label class="form-label">Upload Proof (Image)</label>
+                <input type="file" class="form-control" id="proofImage" accept="image/*">
+              </div>
+
+              <button type="submit" class="btn btn-success w-100">
+                Save Status
+              </button>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script src="resident.js"></script>
+
+</body>
+</html>

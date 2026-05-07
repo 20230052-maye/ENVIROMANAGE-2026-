@@ -1,0 +1,117 @@
+    /* 🌿 Color Palette (Earthy Forest & Leafy Green Garden) */
+:root {
+  --forest-green: #1e5631;
+  --leaf-green: #a4de02;
+  --moss-green: #4c9a2a;
+  --bark-brown: #3e2723;
+  --light-leaf: #eaf5ef;
+  --soft-beige: #f9f7f3;
+  --dark-text: #2e2e2e;
+}
+
+/* Global */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f1f8f4;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #2e7d32;
+}
+.navbar-brand, .nav-link {
+  color: white !important;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  height: 100%;
+  width: 250px;
+  background-color: #1b4332;
+  padding-top: 1rem;
+}
+.sidebar .nav-link {
+  color: #d8f3dc;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+.sidebar .nav-link.active {
+  background-color: #40916c;
+  color: white;
+}
+.sidebar .nav-link:hover {
+  background-color: #2d6a4f;
+  color: #fff;
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 250px;
+  padding: 25px;
+  margin-top: 70px;
+}
+
+/* Table Styling */
+table thead {
+  background-color: var(--moss-green);
+  color: white;
+}
+table tbody tr:hover {
+  background-color: #f0f8f4;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border: none;
+  }
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+/* Logo */
+.logo {
+  height: 100px; /* bigger than navbar */
+  width: auto;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+  .dropdown-item.active {
+    background-color: #4CAF50; /* green color for EnviroManage theme */
+    color: white;
+  }
+    
+    .notification-card {
+      margin-bottom: 10px;
+      cursor: pointer;
+      border-left: 5px solid transparent;
+      transition: 0.2s ease;
+    }
+    .notification-card.unread {
+      border-left: 5px solid #28a745;
+      background-color: #f9fdf9;
+    }
+    .notification-card:hover {
+      background-color: #f5f5f5;
+    }
+    .notification-category {
+      font-weight: 600;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      color: #198754;
+    }
+    .timestamp {
+      font-size: 0.85rem;
+      color: #6c757d;
+      font-style: italic;
+      float: right;
+    }
